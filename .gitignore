@@ -1,0 +1,22 @@
+# 1. SEGURIDAD CRÍTICA: Variables de entorno y secretos
+# Si un bot de GitHub detecta tu API Key de OpenAI o la contraseña de la Base de Datos, 
+# la secuestrará en segundos. ¡Nunca se sube el .env!
+.env
+.env.local
+
+# 2. OPTIMIZACIÓN: Entornos virtuales
+# El venv pesa decenas de megabytes y contiene binarios compilados solo para tu PC.
+# Quien clone el repo debe instalar sus propias dependencias desde el requirements.txt.
+venv/
+env/
+
+# 3. OPTIMIZACIÓN: Caché de Python
+# Archivos temporales que Python genera al ejecutarse. Ensucian el repositorio.
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 4. PRIVACIDAD/SEGURIDAD: Archivos de usuarios
+# No queremos subir a GitHub los PDFs que suban los usuarios al probar la API.
+uploads/

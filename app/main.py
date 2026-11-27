@@ -4,15 +4,17 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
+from app.core.config import settings
+
 # 1. SEGURIDAD: Configuración de Rate Limiting
 # Se usa IP remota para identificar a los usuarios y evitar ataques DDoS
 
 limiter = Limiter(key_func=get_remote_address)
 
 app = FastAPI(
-    title="RAG UNED API",
+    title=settings.PROJECT_NAME,
     description="API segura para procesamiento de apuntes con IA",
-    version="1.0.0"
+    version=settings.VERSION
 )
 
 # Inyectamos el limitador en la aplicación
@@ -24,14 +26,9 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 # Lista blanca de orígenes permitidos. Evita ataques CSRF y que 
 # dominios maliciosos consuman tu API.
 
-origins = [
-    "http://localhost:3000", 
-    # "https://tu-portfolio-real.com"
-]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,       # Solo peticiones de la lista blanca
+    allow_origins=settings.ALLOWED_ORIGINS,       # Solo peticiones de la lista blanca
     allow_credentials=True,
     allow_methods=["GET", "POST"], # Principio de Mínimo Privilegio (evitamos PUT/DELETE por ahora)
     allow_headers=["*"], 

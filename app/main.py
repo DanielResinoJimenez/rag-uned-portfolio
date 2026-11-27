@@ -4,6 +4,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
+from app.api import documentos
 from app.core.config import settings
 
 # 1. SEGURIDAD: Configuración de Rate Limiting
@@ -32,6 +33,12 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["GET", "POST"], # Principio de Mínimo Privilegio (evitamos PUT/DELETE por ahora)
     allow_headers=["*"], 
+)
+
+app.include_router(
+    documentos.router,
+    prefix="/api/v1/documentos",
+    tags=["Documentos"],
 )
 
 # 3. OPTIMIZACIÓN: Endpoint asíncrono de comprobación (Health Check)
